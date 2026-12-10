@@ -1,3 +1,4 @@
+const { v1: uuid } = require('uuid')
 const { ApolloServer } = require("@apollo/server")
 const { startStandaloneServer } = require("@apollo/server/standalone")
 
@@ -119,6 +120,19 @@ const typeDefs = /* GraphQL */`
     allBooks(author: String, genre: String): [Book!]!
     allAuthors: [Author!]!
   }
+
+  type Mutation {
+    addBook(
+      title: String!
+      published: Int!
+      author: String!
+      genres: [String!]!
+    ): Book
+    editAuthor(
+      name: String!
+      setBornTo: Int!
+    ): Author
+  }
 `
 
 const resolvers = {
@@ -134,9 +148,33 @@ const resolvers = {
       const filterBooks = (author) => books.filter(b => b.author === author)
       return authors.map(author => {
         const bookCount = filterBooks(author.name).length
-        return {...author, bookCount }
+        return { ...author, bookCount }
       })
     },
+  },
+  Mutation: {
+    addBook: (root, args) => {
+      if (books.find(b => b.title === args.title)) {
+        throw new GraphQLError(`Title must be unique: ${args.title}`, {
+          extensions: {
+            code: 'BAD_USER_INPUT',
+            invalidArgs: args.title
+          }
+        })
+      }
+      if (!authors.includes(args.author)) {
+        authors.push({ name: args.author, id: uuid() })
+      }
+      const book = { ...args, id: uuid() }
+      books.push(book)
+      return book
+    },
+    editAuthor: (root, args) => {
+      const author = authors.find(a => a.name === args.name)
+      if (!author) return null
+      author.born = args.setBornTo
+      return author
+    }
   }
 }
 
