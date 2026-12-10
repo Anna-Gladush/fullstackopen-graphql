@@ -102,6 +102,7 @@ const typeDefs = /* GraphQL */`
     name: String!
     id: ID!
     born: Int
+    bookCount: Int
   }
 
   type Book {
@@ -116,7 +117,7 @@ const typeDefs = /* GraphQL */`
     bookCount: Int!
     authorCount: Int!
     allBooks: [Book!]!
-    allAuthors: [Author!, bookCount!]!
+    allAuthors: [Author!]!
   }
 `
 
@@ -125,8 +126,14 @@ const resolvers = {
     bookCount: () => books.length,
     authorCount: () => authors.length,
     allBooks: () => books,
-    allAuthors: () => authors
-  },
+    allAuthors: (root, args) => {
+      const filterBooks = (author) => books.filter(b => b.author === author)
+      return authors.map(author => {
+        const bookCount = filterBooks(author.name).length
+        return {...author, bookCount }
+      })
+    },
+  }
 }
 
 const server = new ApolloServer({
