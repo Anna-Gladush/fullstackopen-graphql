@@ -14,7 +14,6 @@ const Authors = (props) => {
   }
 
   const authors = result.data.allAuthors
-
   return (
     <div>
       <h2>authors</h2>
@@ -34,7 +33,7 @@ const Authors = (props) => {
           ))}
         </tbody>
       </table>
-      <BirthyearForm authors={authors} />
+      {props.token && <BirthyearForm authors={authors} />}
     </div>
   )
 }
