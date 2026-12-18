@@ -35,7 +35,10 @@ export const ADD_BOOK = gql`
     addBook(title: $title, published: $published, author: $author, genres: $genres) {
       title
       published
-      author
+      author {
+        name
+        id
+      }
       genres
       id
     }
@@ -73,7 +76,7 @@ export const ME = gql`
   }
 `
 
-export const MY_FAVORITE_BOOK = gql`
+export const FILTERED_BOOK_LIST = gql`
   query MyFavoriteBooks($genre: String) {
     allBooks(genre: $genre) {
       title
@@ -82,6 +85,15 @@ export const MY_FAVORITE_BOOK = gql`
         name
       }
       id
+    }
+  }
+`
+
+export const GENRES = gql`
+  query Genres {
+    allBooks {
+      id
+      genres
     }
   }
 `

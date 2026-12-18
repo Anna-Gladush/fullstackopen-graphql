@@ -1,12 +1,12 @@
 import { useState } from 'react'
 import { useMutation } from '@apollo/client/react'
-import { ADD_BOOK, ALL_AUTHORS, ALL_BOOKS } from '../queries'
+import { ADD_BOOK, ALL_AUTHORS, FILTERED_BOOK_LIST } from '../queries'
 
 const NewBook = (props) => {
   const [addBook] = useMutation(ADD_BOOK, {
     refetchQueries: [
       { query: ALL_AUTHORS },
-      { query: ALL_BOOKS },
+      { query: FILTERED_BOOK_LIST },
     ]
   }
   )
@@ -41,29 +41,29 @@ const NewBook = (props) => {
   return (
     <div>
       <form onSubmit={submit}>
-        <div>
+        <label>
           title
           <input
             value={title}
             onChange={({ target }) => setTitle(target.value)}
           />
-        </div>
-        <div>
+        </label>
+        <label>
           author
           <input
             value={author}
             onChange={({ target }) => setAuthor(target.value)}
           />
-        </div>
-        <div>
+        </label>
+        <label>
           published
           <input
             type="number"
             value={published}
             onChange={({ target }) => setPublished(target.value)}
           />
-        </div>
-        <div>
+        </label>
+        <label>
           <input
             value={genre}
             onChange={({ target }) => setGenre(target.value)}
@@ -71,7 +71,7 @@ const NewBook = (props) => {
           <button onClick={addGenre} type="button">
             add genre
           </button>
-        </div>
+        </label>
         <div>genres: {genres.join(' ')}</div>
         <button type="submit">create book</button>
       </form>

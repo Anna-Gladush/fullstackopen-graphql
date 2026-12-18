@@ -5,41 +5,44 @@ import { LOGIN } from '../queries'
 const LoginForm = ({ setToken, show, setPage, refetch }) => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
+  const [error, setError] = useState(null)
 
   const [login] = useMutation(LOGIN, {
     onCompleted: async (data) => {
       const token = data.login.value
+      localStorage.setItem('biblioteka-token', token)
       setToken(token)
       await refetch()
-      localStorage.setItem('biblioteka-token', token)
-    }
+      setPage('authors')
+    },
+    onError: () => setError('login failed')
   })
 
   const submit = (event) => {
     event.preventDefault()
     login({ variables: { username, password } })
-    setPage('authors')
   }
 
   if (!show) return null
   return (
     <div>
       <form onSubmit={submit}>
-        <div>
+        <label>
           username <input
             value={username}
             onChange={({ target }) => setUsername(target.value)}
           />
-        </div>
-        <div>
+        </label>
+        <label>
           password <input
             type='password'
             value={password}
             onChange={({ target }) => setPassword(target.value)}
           />
-        </div>
+        </label>
         <button type='submit'>login</button>
       </form>
+      {error && <p>{error}</p>}
     </div>
   )
 }
