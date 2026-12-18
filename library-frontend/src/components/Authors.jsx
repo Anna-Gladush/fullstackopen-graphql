@@ -3,17 +3,17 @@ import { useQuery } from '@apollo/client/react'
 import BirthyearForm from './BirthyearForm'
 
 const Authors = (props) => {
-  const result = useQuery(ALL_AUTHORS)
+  const { loading, error, data } = useQuery(ALL_AUTHORS)
 
-  if (!props.show) {
+  if (!props.show || error) {
     return null
   }
 
-  if (result.loading) {
+  if (loading) {
     return <div>loading...</div>
   }
 
-  const authors = result.data.allAuthors
+  const authors = data.allAuthors
   return (
     <div>
       <h2>authors</h2>

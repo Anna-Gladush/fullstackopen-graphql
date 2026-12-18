@@ -1,19 +1,28 @@
 import { useState } from 'react'
+import { useApolloClient } from '@apollo/client/react'
+import { useQuery } from '@apollo/client/react'
+import { ME } from "./queries"
+
 import Authors from './components/Authors'
 import Books from './components/Books'
 import NewBook from './components/NewBook'
 import LoginForm from './components/LoginForm'
-import { useApolloClient } from '@apollo/client/react'
+import Recommend from './components/Recommend'
 
 const App = () => {
   const [page, setPage] = useState('authors')
   const [token, setToken] = useState(localStorage.getItem('biblioteka-token'))
   const client = useApolloClient()
 
-  const onLogout = () => {
+  const { data, refetch } = useQuery(ME)
+  const user = data?.me
+
+  const onLogout = async () => {
     setToken(null)
+    await refetch()
     localStorage.clear()
     client.resetStore()
+    setPage('authors')
   }
 
   return (
@@ -25,6 +34,7 @@ const App = () => {
         {token &&
           <>
             <button onClick={() => setPage('add')}>add book</button>
+            <button onClick={() => setPage('recommend')}>recommend</button>
             <button onClick={onLogout}>logout</button>
           </>
         }
@@ -36,7 +46,9 @@ const App = () => {
 
       <NewBook show={page === 'add'} />
 
-      {!token && <LoginForm show={page === 'login'} setToken={setToken} setPage={setPage} />}
+      {!token && <LoginForm show={page === 'login'} setToken={setToken} setPage={setPage} refetch={refetch} />}
+
+      <Recommend show={page === 'recommend'} favoriteGenre={user?.favoriteGenre} />
 
     </div>
   )

@@ -7,7 +7,7 @@ const typeDefs = require('./schema')
 const User = require('./models/user')
 
 const getUserFromAuthHeader = async (auth) => {
-  if (!auth || !auth.startWith('Bearer ')) {
+  if (!auth || !auth.startsWith('Bearer ')) {
     return null
   }
 

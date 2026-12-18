@@ -24,7 +24,7 @@ const BirthyearForm = ({ authors }) => {
       <form onSubmit={submit}>
         <select onChange={({ target }) => setName(target.value)}>
           {authors.map(author => (
-            <option value={author.name}>{author.name}</option>
+            <option key={author.name} value={author.name}>{author.name}</option>
           ))}
         </select>
         <div>

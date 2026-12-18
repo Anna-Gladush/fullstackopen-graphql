@@ -2,14 +2,15 @@ import { useState } from 'react'
 import { useMutation } from '@apollo/client/react'
 import { LOGIN } from '../queries'
 
-const LoginForm = ({ setToken, show, setPage }) => {
+const LoginForm = ({ setToken, show, setPage, refetch }) => {
   const [username, setUsername] = useState('')
   const [password, setPassword] = useState('')
 
   const [login] = useMutation(LOGIN, {
-    onCompleted: (data) => {
+    onCompleted: async (data) => {
       const token = data.login.value
       setToken(token)
+      await refetch()
       localStorage.setItem('biblioteka-token', token)
     }
   })

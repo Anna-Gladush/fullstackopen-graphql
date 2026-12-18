@@ -63,3 +63,25 @@ export const LOGIN = gql`
     }
   }
 `
+
+export const ME = gql`
+  query {
+    me {
+      username
+      favoriteGenre
+    }
+  }
+`
+
+export const MY_FAVORITE_BOOK = gql`
+  query MyFavoriteBooks($genre: String) {
+    allBooks(genre: $genre) {
+      title
+      published
+      author {
+        name
+      }
+      id
+    }
+  }
+`

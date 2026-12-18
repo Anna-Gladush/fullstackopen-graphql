@@ -1,6 +1,8 @@
 import { ALL_BOOKS } from "../queries"
 import { useQuery } from '@apollo/client/react'
 import { useState } from "react"
+import BookTable from "./BookTable"
+
 const Books = (props) => {
   const result = useQuery(ALL_BOOKS)
   const [filter, setFilter] = useState('all')
@@ -20,23 +22,7 @@ const Books = (props) => {
   return (
     <div>
       <h2>books</h2>
-
-      <table>
-        <tbody>
-          <tr>
-            <th></th>
-            <th>author</th>
-            <th>published</th>
-          </tr>
-          {booksShow.map((b) => (
-            <tr key={b._id}>
-              <td>{b.title}</td>
-              <td>{b.author.name}</td>
-              <td>{b.published}</td>
-            </tr>
-          ))}
-        </tbody>
-      </table>
+      <BookTable books={booksShow} />
       <div>
         {genres.map(genre => {
           return <button key={genre} onClick={() => setFilter(genre)}>{genre}</button>
